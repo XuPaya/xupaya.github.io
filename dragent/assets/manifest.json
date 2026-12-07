@@ -1,0 +1,122 @@
+{
+ "sweep_light": {
+  "sprite": {
+   "url": "assets/sweep_light.jpg",
+   "cols": 7,
+   "rows": 7,
+   "n": 49,
+   "w": 432,
+   "h": 646
+  },
+  "photo": "assets/sweep/light/photo.jpg"
+ },
+ "sweep_mat": {
+  "sprite": {
+   "url": "assets/sweep_mat.jpg",
+   "cols": 7,
+   "rows": 7,
+   "n": 49,
+   "w": 432,
+   "h": 646
+  },
+  "photo": "assets/sweep/mat/photo.jpg"
+ },
+ "compare": [
+  {
+   "view": "0000",
+   "photo": "assets/compare/photo_0000.jpg",
+   "ours": "assets/compare/ours_0000.jpg"
+  },
+  {
+   "view": "0003",
+   "photo": "assets/compare/photo_0003.jpg",
+   "ours": "assets/compare/ours_0003.jpg"
+  },
+  {
+   "view": "0005",
+   "photo": "assets/compare/photo_0005.jpg",
+   "ours": "assets/compare/ours_0005.jpg"
+  },
+  {
+   "view": "0006",
+   "photo": "assets/compare/photo_0006.jpg",
+   "ours": "assets/compare/ours_0006.jpg"
+  },
+  {
+   "view": "0007",
+   "photo": "assets/compare/photo_0007.jpg",
+   "ours": "assets/compare/ours_0007.jpg"
+  },
+  {
+   "view": "0008",
+   "photo": "assets/compare/photo_0008.jpg",
+   "ours": "assets/compare/ours_0008.jpg"
+  }
+ ],
+ "relight": {
+  "0000": {
+   "orig": "assets/relight/orig_0000.jpg",
+   "golden": "assets/relight/golden_0000.jpg",
+   "rgb": "assets/relight/rgb_0000.jpg",
+   "bathonly_ev4": "assets/relight/bathonly_ev4_0000.jpg"
+  },
+  "0007": {
+   "orig": "assets/relight/orig_0007.jpg",
+   "golden": "assets/relight/golden_0007.jpg",
+   "rgb": "assets/relight/rgb_0007.jpg",
+   "bathonly_ev4": "assets/relight/bathonly_ev4_0007.jpg"
+  },
+  "E4": {
+   "orig": "assets/relight/orig_E4.jpg",
+   "golden": "assets/relight/golden_E4.jpg",
+   "night": "assets/relight/night_E4.jpg",
+   "rgb": "assets/relight/rgb_E4.jpg",
+   "lampmove": "assets/relight/lampmove_E4.jpg",
+   "material_sage": "assets/relight/material_sage_E4.jpg",
+   "material": "assets/relight/material_E4.jpg"
+  }
+ },
+ "grey": "assets/model/render_vs_grey_0003.jpg",
+ "scannetpp": {
+  "DSC09084": {
+   "3dgs": "assets/scannetpp/vis_3dgs_DSC09084.jpg",
+   "colmap": "assets/scannetpp/vis_colmap_DSC09084.jpg",
+   "fire3d": "assets/scannetpp/vis_fire3d_DSC09084.jpg",
+   "genrecon": "assets/scannetpp/vis_genrecon_DSC09084.jpg",
+   "gt": "assets/scannetpp/vis_gt_DSC09084.jpg",
+   "ours": "assets/scannetpp/vis_ours_DSC09084.jpg",
+   "pgsr": "assets/scannetpp/vis_pgsr_DSC09084.jpg",
+   "pi3x": "assets/scannetpp/vis_pi3x_DSC09084.jpg"
+  },
+  "DSC09085": {
+   "3dgs": "assets/scannetpp/vis_3dgs_DSC09085.jpg",
+   "colmap": "assets/scannetpp/vis_colmap_DSC09085.jpg",
+   "fire3d": "assets/scannetpp/vis_fire3d_DSC09085.jpg",
+   "genrecon": "assets/scannetpp/vis_genrecon_DSC09085.jpg",
+   "gt": "assets/scannetpp/vis_gt_DSC09085.jpg",
+   "ours": "assets/scannetpp/vis_ours_DSC09085.jpg",
+   "pgsr": "assets/scannetpp/vis_pgsr_DSC09085.jpg",
+   "pi3x": "assets/scannetpp/vis_pi3x_DSC09085.jpg"
+  }
+ },
+ "tod": {
+  "url": "assets/tod.jpg",
+  "cols": 6,
+  "rows": 6,
+  "n": 36,
+  "w": 1024,
+  "h": 640
+ },
+ "paint": {
+  "blush": "assets/paint/paint_blush.jpg",
+  "charcoal": "assets/paint/paint_charcoal.jpg",
+  "mustard": "assets/paint/paint_mustard.jpg",
+  "navy": "assets/paint/paint_navy.jpg",
+  "sage": "assets/paint/paint_sage.jpg",
+  "terracotta": "assets/paint/paint_terracotta.jpg",
+  "original": "assets/paint/paint_original.jpg"
+ },
+ "video": {
+  "tour": "assets/video/tour.mp4"
+ }
+}

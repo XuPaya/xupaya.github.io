@@ -58,7 +58,7 @@
       METHODS[mi].key +
       "/bonsai_eval_" +
       STEPS[fi] +
-      ".png"
+      ".jpg"
     );
   }
 

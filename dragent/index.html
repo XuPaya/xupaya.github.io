@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr.Agent Project Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  research project page: calm, exact, images first
+   IDEA   an architect's monograph of one apartment: plates of the same rooms, photographed and rebuilt
+   PICTURE the walk-through video (photo | our re-render), then large interactive plates you can scrub
+   COLOUR white or near-black ground, ink, concrete planes, one safety-yellow mark for what you can touch
+   TYPE   Hanken Grotesk throughout, JetBrains Mono for scene parameters
+   LAYOUT modest title over a full-width video; each section a plate with its text beside it; stacks under 760px */
+:root{--fh:24px;--fb:16.5px;--fn:14px;color-scheme:light dark;--bg:light-dark(#ffffff,#111211);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#5d5d59,#a3a29d);--plate:light-dark(#e6e5e0,#1f201e);--line:light-dark(#cfcec8,#353633);--hi:#ffe600;--hiInk:#151515}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fb)/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(32px,5vw,64px) 0 24px}
+h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0 0 18px;text-wrap:balance;max-width:20ch}
+h1 .sc{font-variant:small-caps}
+.authors{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:var(--fb);font-weight:500}
+.authors sup{color:var(--mute);font-weight:400}
+.aff{color:var(--mute);font-size:var(--fn);margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;text-decoration:none;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn-fill{background:var(--ink);color:var(--bg)}
+.btn-fill:hover{background:transparent;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.hero{background:var(--plate);padding:clamp(16px,2.5vw,28px) 0}
+.hero video{width:100%;aspect-ratio:1084/808;object-fit:cover;background:#000;border-radius:4px}
+.cap{color:var(--mute);font-size:var(--fn);margin-top:10px;max-width:80ch}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-block:12px;font-size:var(--fn);font-weight:600}
+nav.toc a{text-decoration:none;color:var(--mute)}
+nav.toc a:hover{color:var(--ink)}
+section{padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--line)}
+h2,h3{font-size:var(--fh);line-height:1.15;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.two.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media(max-width:760px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>.txt{order:-1}}
+.plate{background:var(--plate);border-radius:6px;padding:clamp(10px,1.4vw,16px)}
+.stage{position:relative;overflow:hidden;border-radius:4px;background:#000;user-select:none;touch-action:pan-y}
+.stage img{width:100%;height:auto}
+.stage .top{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.stage .top img{width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--hi);transform:translateX(-1px);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--hi);color:var(--hiInk);display:grid;place-items:center;font-size:15px;font-weight:700;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.tag{position:absolute;top:10px;padding:3px 9px;border-radius:3px;background:rgba(0,0,0,.62);color:#fff;font-size:var(--fn);font-weight:600}
+.tag.l{left:10px}.tag.r{right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--fb);font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:var(--hiInk)}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-pressed=true]{border-color:var(--hi)}
+.thumbs img{aspect-ratio:2/3;object-fit:cover;width:100%}
+.range{display:flex;align-items:center;gap:12px;margin-top:12px}
+.range label{font-weight:600;white-space:nowrap;font-size:var(--fb)}
+input[type=range]{flex:1;height:44px;accent-color:var(--hi);background:transparent}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:7.5em;text-align:right;white-space:nowrap}
+.spr{width:100%;background-repeat:no-repeat;background-color:#000}
+.sweep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.sweep figure{margin:0;position:relative}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);outline:1.5px solid var(--line);cursor:pointer}
+.sw[aria-pressed=true]{outline:3px solid var(--hi)}
+.code{font:var(--fn)/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--plate);border-radius:6px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:12px 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.fig b{display:block;font-size:clamp(26px,3vw,38px);line-height:1;letter-spacing:-.02em}
+.fig span{color:var(--mute);font-size:14px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow{width:100%;height:auto;margin-top:8px}
+.flow text{font:600 var(--fn) "Hanken Grotesk",sans-serif;fill:var(--ink)}
+.flow .s{font-weight:400;fill:var(--mute);font-size:var(--fn)}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.grid8 figure{margin:0;position:relative;cursor:pointer;border-radius:4px;overflow:hidden;border:2px solid transparent}
+.grid8 figure.on{border-color:var(--hi)}
+.grid8 figcaption{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:var(--fn);font-weight:600;padding:2px 7px;border-radius:3px}
+@media(max-width:600px){.grid8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--fb);font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--mute)}
+tr.us td{font-weight:700}
+td.b1{background:color-mix(in srgb,#ff6b5a 45%,transparent)}
+td.b2{background:color-mix(in srgb,#ffb347 45%,transparent)}
+.key{display:inline-block;width:.9em;height:.9em;border-radius:2px;vertical-align:-1px;margin:0 3px 0 6px}
+.note{font-size:var(--fn);color:var(--mute)}
+.files{padding-left:1.2em;margin:12px 0 0}.files li{margin:6px 0}.files ul{padding-left:1.2em;margin:6px 0 0}
+pre.bib{font:var(--fn)/1.5 "JetBrains Mono",monospace;background:var(--plate);padding:16px;border-radius:6px;overflow-x:auto}
+footer{padding:32px 0 48px;color:var(--mute);font-size:var(--fn)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1><span class="sc">Dr.Agent</span>: Agentic Scene Reconstruction Using Differentiable Rendering</h1>
+  <div class="authors"><span>Peiyu Xu<sup>1</sup></span><span>Lifan Wu<sup>2</sup></span><span>Bowen Xue<sup>2</sup></span><span>Miloš Hašan<sup>2</sup></span><span>Shuang Zhao<sup>1</sup></span></div>
+  <div class="aff"><sup>1</sup>University of Illinois Urbana-Champaign &nbsp; <sup>2</sup>NVIDIA Research</div>
+  <div class="links"><!-- TODO: replace the two placeholder links (href="#") with the arXiv and code URLs --><a class="btn btn-fill" href="#" id="paperLink">Paper (arXiv)</a><a class="btn btn-fill" href="#" id="codeLink">Code</a><a class="btn" href="#method">Method</a><a class="btn" href="#edits">Interactive edits</a><a class="btn" href="#scannet">Results</a><a class="btn" href="#bibtex">BibTeX</a></div>
+</header>
+
+<div class="hero"><div class="wrap">
+  <video id="tour" autoplay muted loop playsinline controls preload="auto" poster="assets/video/hero_poster.jpg"><source src="assets/video/hero.mp4" type="video/mp4"></video>
+  <p class="cap">A walk through the apartment. Left: the captured photos. Right: the scene our agents built, path-traced from the same moving camera, including the views in between that no photo covers. Every frame comes from one static, physically based scene. <a href="assets/video/tour.mp4">Full 63-second walk-through</a>.</p>
+</div></div>
+
+<nav class="toc" aria-label="Sections"><div class="wrap"><a href="#method">Method</a><a href="#rerender">Photo vs. scene</a><a href="#daylight">Time of day</a><a href="#edits">Edits</a><a href="#program">Scene programs</a><a href="#scannet">ScanNet++</a><a href="#files">Files</a><a href="#bibtex">BibTeX</a></div></nav>
+
+<main>
+<section id="method"><div class="wrap two">
+  <div class="txt">
+    <h2>Rooms as programs, fitted by agents</h2>
+    <p>Photos of a room are easy to take; a scene you can relight, rearrange and render from anywhere is not. Neural fields and splats reproduce the views but give no objects, materials or lights to edit. Hand-built scenes are editable but rarely match the photos.</p>
+    <p><span class="sc">Dr.Agent</span> lets LLM agents build the scene the way a technical artist would: as programs for shapes, procedural materials and lights, then measures every guess against the photos with a differentiable path tracer. A coordinator agent splits the room into tasks; short-lived subagents model, fit and review one object, material or light each, calling tools that return gradients, scores and side-by-side images instead of raw pixels.</p>
+    <p>The result is a single physically based scene: named objects with dimensions, OpenPBR materials and real light sources, exportable to Blender.</p>
+  </div>
+  <div class="plate">
+    <svg class="flow" viewBox="0 0 640 520" role="img" aria-label="Agent loop: photos to coordinator, task cards to subagents, tools with differentiable rendering, scene program, reviewed against photos">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ar)" style="color:var(--mute)">
+        <path d="M150 70 H232"/><path d="M380 70 H452"/><path d="M520 108 V178"/><path d="M452 220 H390"/><path d="M250 220 H190"/><path d="M120 258 V330"/><path d="M190 370 H250"/><path d="M390 370 H452"/><path d="M520 330 V262"/>
+        <path d="M320 410 V460 H70 V108" stroke-dasharray="5 5"/>
+      </g>
+      <g>
+        <rect x="10" y="32" width="140" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="80" y="66" text-anchor="middle">Photos</text><text class="s" x="80" y="86" text-anchor="middle">posed captures</text>
+        <rect x="236" y="32" width="144" height="76" rx="6" fill="var(--hi)"/><text x="308" y="66" text-anchor="middle" style="fill:#151515">Coordinator</text><text class="s" x="308" y="86" text-anchor="middle" style="fill:#151515">plans, reviews</text>
+        <rect x="456" y="32" width="150" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="531" y="66" text-anchor="middle">Task cards</text><text class="s" x="531" y="86" text-anchor="middle">one object each</text>
+        <rect x="456" y="182" width="150" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="531" y="216" text-anchor="middle">Subagents</text><text class="s" x="531" y="236" text-anchor="middle">model, fit, review</text>
+        <rect x="254" y="182" width="136" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="322" y="216" text-anchor="middle">MCP tools</text><text class="s" x="322" y="236" text-anchor="middle">fit, render, audit</text>
+        <rect x="20" y="182" width="170" height="76" rx="6" fill="var(--ink)"/><text x="105" y="216" text-anchor="middle" style="fill:var(--bg)">Differentiable</text><text x="105" y="236" text-anchor="middle" style="fill:var(--bg)">path tracer</text>
+        <rect x="20" y="334" width="170" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="105" y="368" text-anchor="middle">Gradients</text><text class="s" x="105" y="388" text-anchor="middle">shape, material, light</text>
+        <rect x="254" y="334" width="136" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="322" y="368" text-anchor="middle">Scene program</text><text class="s" x="322" y="388" text-anchor="middle">shapes · materials · lights</text>
+        <rect x="456" y="334" width="150" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="531" y="368" text-anchor="middle">Side-by-side</text><text class="s" x="531" y="388" text-anchor="middle">photo | before | after</text>
+        <text class="s" x="200" y="485">next round of task cards</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section id="rerender"><div class="wrap two flip">
+  <div>
+    <div class="stage" id="cmp" aria-label="Drag to compare the photo with our render">
+      <img id="cmpA" alt="Captured photo" src="assets/compare/photo_0000.jpg">
+      <div class="top"><img id="cmpB" alt="Our render" src="assets/compare/ours_0000.jpg"></div>
+      <div class="bar"></div><div class="knob">⇔</div>
+      <span class="tag l">Photo</span><span class="tag r">Ours, path-traced</span>
+    </div>
+    <div class="thumbs" id="cmpThumbs"></div>
+  </div>
+  <div class="txt">
+    <h2>The scene re-renders the photos</h2>
+    <p>Drag across the image. Under the captured lighting, our scene reproduces each photo: the light falloff from the pendants, the bounce light on the ceiling, the gloss on the counters. Nothing here is copied from the photo; every pixel on the right is path-traced from geometry, materials and lights.</p>
+    <p class="note">Six of the apartment's capture views, at full resolution.</p>
+  </div>
+</div></section>
+
+<section id="daylight"><div class="wrap two">
+  <div class="txt">
+    <h2>Any time of day, with light that bounces</h2>
+    <p>Because the lights are real light sources, we can open the blind and move the sun. Scrub through a day: sunlight enters through the window, its patches slide across the floor and counter and turn orange at sunset, then the sky goes dark and the pendants, desk lamp and LED strip come on.</p>
+    <p>Each frame is a full path-traced render of the same scene with only the sun, sky and lamp intensities changed. The indirect light (the warm wash on the ceiling, the light bounced off the counter) follows by itself.</p>
+    <p class="note">New result for this page: 36 renders, falcor2 path tracer, OptiX denoising.</p>
+  </div>
+  <div class="plate">
+    <div class="stage"><div id="todImg" class="spr" role="img" aria-label="Apartment at the selected time of day"></div></div>
+    <div class="range"><button class="chip" id="todPlay" aria-pressed="false">Play</button><label for="tod">Time</label><input id="tod" type="range" min="0" max="35" value="22"><span class="clock" id="todClock">sunset</span></div>
+  </div>
+</div></section>
+
+<section id="edits"><div class="wrap">
+  <h2>Edit the scene, not the pixels</h2>
+  <p>Every edit below changes a few named scene parameters and re-renders. Shadows, reflections and color bleeding come from the renderer, not from compositing.</p>
+  <div class="two flip" style="margin-top:22px">
+    <div class="plate">
+      <div class="stage"><img id="presetImg" alt="Edited apartment render" src="assets/relight/orig_E4.jpg"></div>
+      <div class="chips" id="presets"></div>
+    </div>
+    <div class="txt">
+      <h3>Relight, recolor, rearrange</h3>
+      <p id="presetText"></p>
+      <div class="code" id="presetCode"></div>
+      <div id="paintBox" hidden><div class="swatches" id="swatches"></div></div>
+    </div>
+  </div>
+  <h3 style="margin-top:44px">Continuous edits along the walk-through</h3>
+  <p>Drag each slider. The left image is the photo at that camera; the right is our scene with the edit applied by the given amount.</p>
+  <div class="grid3" id="sweeps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:12px"></div>
+</div></section>
+
+<section id="program"><div class="wrap two">
+  <div class="txt">
+    <h2>Every object is a program</h2>
+    <p>Shapes are short parametric programs with measured dimensions, not triangle soups; most materials are procedural OpenPBR programs. The agents fit their parameters with gradients from the differentiable renderer, so the result stays editable: moving the floor lamp is one line, and its light pool moves with it.</p>
+    <div class="code">{"objects": {"off_lamp": {"pos": [-0.6, 0.015, 0.2]}}}</div>
+    <p>The whole apartment exports to Blender as separate named objects with their materials, lights and the twelve capture cameras.</p>
+  </div>
+  <div class="plate"><img id="greyImg" alt="Our render next to the plain grey model view of the same camera" src=""><p class="cap">Left: our render. Right: the same camera in Blender's solid view; every object is a separate, editable model.</p></div>
+</div></section>
+
+<section id="scannet"><div class="wrap">
+  <h2>Compared with reconstruction methods on ScanNet++</h2>
+  <p>Five ScanNet++ scenes, reconstructed from the DSLR captures and scored on held-out views and against the laser scan. PGSR, trained per scene on the images, reproduces held-out pixels best; <span class="sc">Dr.Agent</span> gives the most accurate surface normals and is second on every other metric while producing an editable scene of objects, materials and lights. Click a tile to enlarge it.</p>
+  <div class="chips" id="snViews"></div>
+  <div class="two flip" style="margin-top:14px">
+    <div><div class="stage"><img id="snBig" alt="Selected method on the held-out view" src=""></div><p class="cap" id="snCap"></p></div>
+    <div class="grid8" id="snGrid"></div>
+  </div>
+  <div class="scroll" style="margin-top:26px">
+    <table>
+      <thead><tr><th>Method</th><th>PSNR ↑</th><th>LPIPS ↓</th><th>Chamfer cm ↓</th><th>F-score@10cm ↑</th><th>Normal cons. ↑</th></tr></thead>
+      <tbody>
+        <tr class="us"><td><span class="sc">Dr.Agent</span> (ours)</td><td class="b2">21.36</td><td class="b2">0.236</td><td class="b2">3.19</td><td class="b2">0.922</td><td class="b1">0.848</td></tr>
+                <tr><td>PGSR</td><td class="b1">24.30</td><td class="b1">0.206</td><td>7.32</td><td>0.843</td><td>0.779</td></tr>
+        <tr><td>GenRecon</td><td>12.17</td><td>0.513</td><td>6.05</td><td>0.846</td><td class="b2">0.821</td></tr>
+        <tr><td>FIRE3D</td><td>11.67</td><td>0.596</td><td>5.52</td><td>0.841</td><td>0.749</td></tr>
+        <tr><td>COLMAP MVS</td><td>6.89</td><td>0.703</td><td>25.07</td><td>0.497</td><td>0.448</td></tr>
+        <tr><td>Pi3-X</td><td>14.57</td><td>0.636</td><td class="b1">2.28</td><td class="b1">0.975</td><td>–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:8px">Means over five scenes. <span class="key" style="background:color-mix(in srgb,#ff6b5a 45%,transparent)"></span>best <span class="key" style="background:color-mix(in srgb,#ffb347 45%,transparent)"></span>second best. Full protocol in the paper's supplementary material.</p>
+</div></section>
+
+<section id="files"><div class="wrap">
+  <h2>Files</h2>
+  <p>The scene files and videos referred to in the paper's supplementary material.</p>
+  <ul class="files">
+    <li><a href="files/apartment_scene.zip">Apartment scene</a> <span class="note">(zip, 22&nbsp;MB)</span>: the reconstructed apartment of the teaser as a Blender&nbsp;5.2 file (583 objects, 263 materials, 12 capture cameras), with the shape programs, material generators and fitted parameters it was built from. A README inside lists every file.</li>
+    <li>Reconstruction progress, fast-forwarded over each session, for the four ScanNet++ runs of the trajectory plot:
+      <ul><li><a href="files/progress_office_67d702f2e8.mp4">Office (67d702f2e8)</a> <span class="note">(mp4, 5&nbsp;MB)</span></li><li><a href="files/progress_copyroom_5ee7c22ba0.mp4">Copy room (5ee7c22ba0)</a> <span class="note">(mp4, 2&nbsp;MB)</span></li><li><a href="files/progress_bathroom_45b0dac5e3.mp4">Bathroom (45b0dac5e3)</a> <span class="note">(mp4, 4&nbsp;MB)</span></li><li><a href="files/progress_hotel_6115eddb86.mp4">Hotel room (6115eddb86)</a> <span class="note">(mp4, 4&nbsp;MB)</span></li></ul></li>
+  </ul>
+</div></section>
+
+<section id="bibtex" style="border-bottom:0"><div class="wrap">
+  <h2>BibTeX</h2>
+  <button class="chip" id="copyBib">Copy</button>
+  <pre class="bib" id="bib">@article{xu2026dragent,
+  title   = {Dr.Agent: Agentic Scene Reconstruction Using Differentiable Rendering},
+  author  = {Xu, Peiyu and Wu, Lifan and Xue, Bowen and Ha{\v{s}}an, Milo{\v{s}} and Zhao, Shuang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+</div></section>
+</main>
+<footer class="wrap">Photos: Eyeful Tower apartment dataset and ScanNet++. All renders on this page come from the reconstructed scenes.</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const preload = list => list.forEach(u => { const i = new Image(); i.src = u; });
+const spr = (el, S, i) => { const r = Math.floor(i / S.cols), c = i % S.cols; el.style.backgroundImage = `url("${S.url}")`; el.style.backgroundSize = `${S.cols * 100}% ${S.rows * 100}%`; el.style.aspectRatio = `${S.w} / ${S.h}`; el.style.backgroundPosition = `${S.cols > 1 ? c / (S.cols - 1) * 100 : 0}% ${S.rows > 1 ? r / (S.rows - 1) * 100 : 0}%`; };
+
+function divider(stage) {
+  const top = stage.querySelector('.top'), bar = stage.querySelector('.bar'), knob = stage.querySelector('.knob');
+  const set = x => { const r = stage.getBoundingClientRect(); const f = Math.min(1, Math.max(0, (x - r.left) / r.width)) * 100;
+    top.style.clipPath = `inset(0 0 0 ${f}%)`; bar.style.left = f + '%'; knob.style.left = f + '%'; };
+  let down = false;
+  stage.addEventListener('pointerdown', e => { down = true; stage.setPointerCapture(e.pointerId); set(e.clientX); });
+  stage.addEventListener('pointermove', e => { if (down) set(e.clientX); });
+  stage.addEventListener('pointerup', () => { down = false; });
+  stage.tabIndex = 0;
+  stage.addEventListener('keydown', e => { const r = stage.getBoundingClientRect(); const cur = parseFloat(bar.style.left || 50);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); set(r.left + r.width * (cur + (e.key === 'ArrowLeft' ? -5 : 5)) / 100); } });
+}
+
+const PRESETS = [
+  ["orig", "Captured lighting", "The reconstruction under the lighting it was fitted to.", "{}"],
+  ["golden", "Golden hour", "Blind open, a low sun, lamps off. Sunlight falls across the counter and floor and warms the whole room.", '{"objects": {"window_liv": {"shade": false}},\n "sun_enabled": true, "sun_direction": [0.5, -0.17, 0.85],\n "emission_luminance_emit_pendant": 0.0, ...}'],
+  ["night", "Night", "Blind open to a night sky; only the interior lamps remain.", '{"objects": {"window_liv": {"shade": false}},\n "sky": [0.02, 0.035, 0.09]}'],
+  ["rgb", "Colored bulbs", "The three pendant bulbs replaced by red, green and blue lights; daylight off.", '{"sky": [0, 0, 0], "hide_shapes": ["kit_pendants_bulb"],\n "lights": [{"type": "sphere", "emission": [750, 30, 60]}, ...]}'],
+  ["lampmove", "Move the lamp", "The office floor lamp moved into the living room by changing one position parameter.", '{"objects": {"off_lamp": {"pos": [-0.6, 0.015, 0.2]}}}'],
+  ["material_sage", "Paint and stone", "Sage wall paint and a polished black counter top.", '{"base_color_wall_paint": [0.2, 0.3, 0.2],\n "base_color_kit_quartz": [0.015, 0.015, 0.018],\n "specular_roughness_kit_quartz": 0.02}']
+];
+const TOD_LABEL = t => t < 0.35 ? "midday" : t < 0.62 ? "afternoon" : t < 0.8 ? "late afternoon" : t < 0.86 ? "sunset" : t < 0.93 ? "dusk" : "night";
+const SWEEP_TEXT = {light: ["Relight", "Dusk outside, desk lamp switched to a cool light"], glass: ["Insert objects", "Glass carafes, wine glasses and a small warm light"], mat: ["Change a material", "Vanity counter to polished black stone"]};
+const VIEWS = {gt: "Ground truth", ours: "Dr.Agent (ours)", pgsr: "PGSR", genrecon: "GenRecon", fire3d: "FIRE3D", colmap: "COLMAP MVS", pi3x: "Pi3-X"};
+
+fetch('assets/manifest.json').then(r => r.json()).then(M => {
+  // photo vs ours
+  $('cmpThumbs').innerHTML = M.compare.map((c, i) => `<button aria-pressed="${i === 0}" data-i="${i}" aria-label="View ${esc(c.view)}"><img src="${esc(c.ours)}" alt=""></button>`).join('');
+  $('cmpThumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = M.compare[+b.dataset.i];
+    $('cmpA').src = c.photo; $('cmpB').src = c.ours; $('cmpThumbs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  divider($('cmp'));
+
+  // time of day
+  if (M.tod && M.tod.n) {
+    const n = M.tod.n, sl = $('tod'); sl.max = n - 1; sl.value = Math.round((n - 1) * 0.7);
+    const show = () => { const i = +sl.value; spr($('todImg'), M.tod, i); $('todClock').textContent = TOD_LABEL(i / (n - 1)); };
+    sl.addEventListener('input', show); show();
+    let timer = null;
+    $('todPlay').addEventListener('click', () => {
+      if (timer) { clearInterval(timer); timer = null; $('todPlay').textContent = 'Play'; $('todPlay').setAttribute('aria-pressed', 'false'); return; }
+      $('todPlay').textContent = 'Pause'; $('todPlay').setAttribute('aria-pressed', 'true');
+      timer = setInterval(() => { sl.value = (+sl.value + 1) % n; show(); }, 140);
+    });
+  } else { $('daylight').hidden = true; }
+
+  // presets; "Repaint walls" is a tab of its own whose swatches show only while it is selected
+  const R = M.relight.E4;
+  const SW = {original: ["#cfc9bd", null], sage: ["#5d7a5b", [0.2, 0.3, 0.2]], terracotta: ["#a8553a", [0.42, 0.17, 0.1]], navy: ["#24304f", [0.05, 0.08, 0.18]],
+              mustard: ["#c49a3a", [0.55, 0.4, 0.1]], blush: ["#d39f97", [0.62, 0.38, 0.36]], charcoal: ["#3a3a3c", [0.07, 0.07, 0.075]]};
+  const avail = PRESETS.filter(p => R[p[0]]);
+  if (M.paint) avail.splice(avail.findIndex(p => p[0] === 'material_sage'), 0, ["paint", "Repaint walls", "Pick a color. One base color of the wall paint changes; the paint also tints the light bounced onto the ceiling and cabinets.", ""]);
+  $('presets').innerHTML = avail.map((p, i) => `<button class="chip" aria-pressed="${i === 0}" data-k="${p[0]}">${esc(p[1])}</button>`).join('');
+  const paint = k => { $('presetImg').src = M.paint[k]; const c = SW[k] && SW[k][1];
+    $('presetCode').textContent = c ? `{"base_color_wall_paint": [${c.join(', ')}]}` : '{}   // original paint';
+    $('swatches').querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === k)); };
+  const pick = k => { const p = avail.find(x => x[0] === k); $('presetText').textContent = p[2]; $('paintBox').hidden = k !== 'paint';
+    if (k === 'paint') paint('sage'); else { $('presetImg').src = R[k]; $('presetCode').textContent = p[3]; }
+    $('presets').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === k)); };
+  if (M.paint) {
+    $('swatches').innerHTML = Object.keys(M.paint).sort((a, b) => (a === 'original' ? -1 : b === 'original' ? 1 : 0))
+      .map(k => `<button class="sw" style="background:${(SW[k] || ['#888'])[0]}" aria-pressed="false" aria-label="${esc(k)} wall paint" title="${esc(k)}" data-k="${esc(k)}"></button>`).join('');
+    $('swatches').addEventListener('click', e => { const b = e.target.closest('.sw'); if (b) paint(b.dataset.k); });
+    preload(Object.values(M.paint));
+  }
+  $('presets').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.k); });
+  pick('orig'); preload(Object.values(R));
+
+  // continuous sweeps
+  $('sweeps').innerHTML = ['light', 'mat'].filter(e => M['sweep_' + e]).map(e => { const s = M['sweep_' + e], last = s.sprite.n - 1;
+    return `<div class="plate"><h3>${esc(SWEEP_TEXT[e][0])}</h3><p class="note" style="margin-bottom:8px">${esc(SWEEP_TEXT[e][1])}</p>
+      <div class="sweep"><figure><img src="${esc(s.photo)}" alt="Photo"><span class="tag l">Photo</span></figure>
+      <figure><div class="spr" data-sweep="${e}" role="img" aria-label="Our edited render"></div><span class="tag l">Ours, edited</span></figure></div>
+      <div class="range"><label for="sw_${e}">Amount</label><input id="sw_${e}" data-e="${e}" type="range" min="0" max="${last}" value="${last}"></div></div>`; }).join('');
+  $('sweeps').addEventListener('input', e => { const s = e.target.dataset.e; if (!s) return; spr(document.querySelector(`[data-sweep="${s}"]`), M['sweep_' + s].sprite, +e.target.value); });
+  ['light', 'mat'].forEach(e => { const S = M['sweep_' + e]; if (S) spr(document.querySelector(`[data-sweep="${e}"]`), S.sprite, S.sprite.n - 1); });
+
+  // model view
+  if (M.grey) $('greyImg').src = M.grey; else $('program').querySelector('.plate').hidden = true;
+
+  // ScanNet++
+  const sn = M.scannetpp, views = Object.keys(sn).sort();
+  let cur = views[views.length - 1], meth = 'ours';
+  const drawSN = () => { const v = sn[cur]; const keys = Object.keys(VIEWS).filter(k => v[k]);
+    $('snGrid').innerHTML = keys.map(k => `<figure class="${k === meth ? 'on' : ''}" data-k="${k}"><img src="${esc(v[k])}" alt="${esc(VIEWS[k])}"><figcaption>${esc(VIEWS[k])}</figcaption></figure>`).join('');
+    $('snBig').src = v[meth]; $('snCap').textContent = `${VIEWS[meth]}, held-out view ${cur}.`;
+    $('snViews').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === cur)); };
+  $('snViews').innerHTML = views.map(v => `<button class="chip" data-v="${esc(v)}" aria-pressed="false">View ${esc(v)}</button>`).join('');
+  $('snViews').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { cur = b.dataset.v; drawSN(); } });
+  $('snGrid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f) { meth = f.dataset.k; drawSN(); } });
+  drawSN();
+}).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="wrap note">Could not load the result images (${esc(err.message)}).</p>`); });
+
+$('copyBib').addEventListener('click', () => { navigator.clipboard.writeText($('bib').textContent).then(() => { $('copyBib').textContent = 'Copied'; }, () => { $('copyBib').textContent = 'Select the text to copy'; }); });
+}
+</script>
+</body>
+</html>

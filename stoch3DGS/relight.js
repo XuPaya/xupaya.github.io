@@ -77,7 +77,7 @@
   }
 
   function src(base, fi) {
-    return base + "/renders/pred_rgb-" + pad(fi) + ".png";
+    return base + "/renders/pred_rgb-" + pad(fi) + ".jpg";
   }
 
   function preloadFrame(fi) {
